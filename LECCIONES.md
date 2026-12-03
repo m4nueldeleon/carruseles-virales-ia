@@ -4,6 +4,19 @@ Bitácora de lo que se aprendió usando la skill: qué pasó → qué se aprendi
 archivo. La más nueva arriba. Las correcciones del usuario se escriben en el momento en el archivo de
 `references/` que corresponde (SKILL.md §9); aquí queda el registro de qué cambió y por qué.
 
+## 3-dic-2026 (tarde) · Rescate de piezas sin programar: copias de iCloud y fechas que caducan
+- **Qué pasó:** en el tablero de correcciones, el usuario dejó las 20 piezas «Se queda» sin cambios. Al prepararlas
+  salieron dos fallas que no eran de diseño: (1) una pieza «tenía 14 láminas» y eran 7, porque la sincronización de
+  iCloud había duplicado cada archivo como `NN 2.png`; el programador copiaba `slides/[0-9]*.png` y la habría subido
+  doble. (2) Piezas hechas para «esta semana» (`Alerta: salió…`, «esta semana salió…») seguían en fila tres semanas
+  después.
+- **Qué se aprendió:** una lámina es solo `NN.png`; cualquier otro nombre en `slides/` es basura de sincronización.
+  Y lo que espera turno en la fila no puede llevar fechas relativas.
+- **Qué cambió:** el programador de la casa del autor copia solo `NN.png` y limpia su carpeta antes; el tablero
+  ignora las copias. Al rescatar una pieza vieja: fechas absolutas («en noviembre salió…») y sin «Alerta» en la
+  portada. Lo que pasa de 10 láminas se parte en serie de 7 + 7 con «Parte 1 de 2» en la portada y «mañana van los
+  otros» en el cierre (PROTOCOLO-VIRAL §6), no se recorta.
+
 ## 3-dic-2026 · Protocolo viral: el arquetipo decide, y ahora un script lo hace cumplir
 - **Qué pasó:** Manuel pidió analizar a fondo todo lo publicado y compararlo con las cuentas de alto engagement. Se
   midieron 87 carruseles por la Graph API y 22 días del radar del agente diario. El recurso concreto de IA (A) guarda
