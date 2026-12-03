@@ -3,7 +3,11 @@
   "fecha": "2026-09-06",
   "tema": "Los 5 errores que hacen que una cotización pierda dinero",
   "tipo": "lista",
-  "objetivo": ["saves", "shares"],
+  "arquetipo": "A",
+  "objetivo": [
+    "saves",
+    "shares"
+  ],
   "look": "editorial-mono",
   "laminas": 8,
   "hook": "Tu cotización pierde dinero antes de mandarla.",
@@ -16,8 +20,20 @@
   "indice_qa": 97,
   "veredicto_qa": "LISTO",
   "rondas_qa": 1,
-  "imagenes": ["ninguna: look tipográfico"],
+  "imagenes": [
+    "ninguna: look tipográfico"
+  ],
   "fuentes": [],
   "mediciones": [],
-  "notas": "La cifra «7 de cada 10» es ilustrativa: en un carrusel real va con fuente o no va."
+  "notas": "La cifra «7 de cada 10» es ilustrativa: en un carrusel real va con fuente o no va.",
+  "puntaje_viral": {
+    "puntaje": 88,
+    "veredicto": "producir",
+    "vetos": [],
+    "faltan": [
+      "Sin captura real, foto real o prueba propia que demuestre lo que se dice"
+    ],
+    "arquetipo": "A",
+    "objetivo": "guardar"
+  }
 }

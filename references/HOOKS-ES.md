@@ -13,7 +13,9 @@ Cinco de las estructuras están adaptadas de Carrusel Studio de Ruva IA (youtube
 
 ## Las reglas que aplican a cualquier fórmula
 
-1. **4 a 7 palabras.** Máximo 9. El texto más grande de la lámina es el gancho; el número, si
+1. **4 a 7 palabras.** Máximo 9. *(Matiz del 3-dic-2026: vale para el gancho grande del motor JSON. En el radar
+   del nicho, 20 de 25 portadas ganadoras tienen más de 9 palabras y las dos de 20x narran una escena en 21 y 23;
+   para réplica y pintarrón manda `PROTOCOLO-VIRAL.md` §7: gancho principal ≤ 14 y portada completa de 8 a 25.)* El texto más grande de la lámina es el gancho; el número, si
    lo hay, va en el tipo más grande.
 2. **Una palabra en `*acento*`.** Es la palabra imán: la que el ojo lee primero (el resultado,
    el número, la negación).

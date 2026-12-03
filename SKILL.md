@@ -1,6 +1,6 @@
 ---
 name: carruseles-virales-ia
-description: Produce carruseles de Instagram listos para subir (PNG 4:5, caption y preview) desde un tema, un link, una captura o un post viral ajeno. Con referencia replica su estilo tal cual; sin referencia, estilo pintarrón (monitos en plumón con su avatar). Triggers "hazme un carrusel", "carrusel sobre", "carrusel de este link", "convierte esto en carrusel", "haz nuestra versión de este post", "carrusel con estas fotos", "inspírate en este carrusel", "carrusel estilo pintarrón", "slides para Instagram", "/carrusel". NO usar para el carrusel de un video (→ clase-a-youtube), anuncios pagados (→ sinergeticos-ads-expert), reels o video (→ viral-short-video) ni auditar una cuenta (→ instagram-audit).
+description: Produce carruseles de Instagram listos para subir (PNG 4:5, caption y preview) desde un tema, un link, una captura o un post viral ajeno. Con referencia replica su estilo tal cual; sin referencia, estilo pintarrón (monitos en plumón con su avatar). Triggers "hazme un carrusel", "carrusel sobre", "carrusel de este link", "haz nuestra versión de este post", "carrusel con estas fotos", "carrusel estilo pintarrón", "slides para Instagram", "analiza mis carruseles", "qué carruseles funcionaron", "/carrusel". NO usar para el carrusel de un video (→ clase-a-youtube), anuncios pagados (→ sinergeticos-ads-expert), reels o video (→ viral-short-video) ni auditar una cuenta (→ instagram-audit).
 author: Manuel de León
 license: MIT
 ---
@@ -21,6 +21,24 @@ motor en `scripts/`, las plantillas en `templates/` y el conocimiento en `refere
 ## Política vigente · 2026-09-22.1
 
 Lee **[CALIDAD-Y-EVIDENCIA.md](references/CALIDAD-Y-EVIDENCIA.md) completa** antes de planificar. Manda sobre reglas editoriales anteriores: máximo tres propuestas textuales por día y una final seleccionada; utilidad, evidencia y guion antes del gasto; activos existentes primero. Si ninguna propuesta cumple, cero finales. No hay garantía de viralidad ni cuota de fotos. Los contratos históricos conservan recibos y schema al reanudar, sin autorizar nuevas variantes pagadas. Los límites efectivos pertenecen al runtime.
+
+## Protocolo viral · 3-dic-2026 (manda en QUÉ se hace)
+
+Lee **[PROTOCOLO-VIRAL.md](references/PROTOCOLO-VIRAL.md) completo** antes de proponer un tema. Sale de medir 87
+carruseles propios y 22 días del radar de cuentas con alto engagement: el **arquetipo** decide el resultado más que
+el diseño (recurso concreto de IA: 2.54 % de guardados de mediana; opinión abstracta: 0.87 %; curiosidad fuera de
+nicho: 0.20 %). Tres cosas cambian el flujo de abajo:
+
+1. **Puerta 1, antes de escribir una lámina:** cada idea lleva `ficha.json` y pasa por
+   `python3 "<skill>/scripts/puntaje-viral.py" <carpeta>/ficha.json --escribir`. Producir ≥ 70 sin veto; corregir
+   55-69 (una vuelta); descartar < 55 o con veto. El puntaje lo calcula el script, no el modelo.
+2. **Mezcla semanal:** 4 A (recurso o herramienta), 1 B con consecuencia, 1 C (marco donde el lector se reconoce) y
+   1 de alcance (D o H). Curiosidad fuera de nicho (F) y personal (G), cero en el feed. Una opinión (E) se convierte
+   en A o no se hace.
+3. **Medición automática cada lunes** con `scripts/analizar-desempeno.py`: sus alertas cambian la mezcla de la semana.
+
+El estilo visual (réplica, pintarrón, 6 looks) se sigue decidiendo con la tabla de abajo; el protocolo agrega lo que
+se mide en cualquier estilo (portada, una unidad usable por lámina, indicador de avance, cierre doble).
 
 ## Qué estilo manda y con qué motor (decídelo antes de la fase 0)
 
@@ -86,7 +104,7 @@ pintarrón no se leen ni se corren.
    eso en su mensaje, no lo repitas: llénalo y marca `[CONFIRMAR]`. Sin ficha no se produce.
 2. **Lee `historico.json`** si existe: qué problemas, recompensas y looks se usaron, qué hooks
    y formatos ganaron, qué flopeó.
-3. **Lee `references/CALIDAD-Y-EVIDENCIA.md` completa** y, antes de diseñar, `references/ESTUDIO-50-VIRALES.md` §2 y §5 (lo que hacen visualmente 50 carruseles de más de 10k likes), `references/ESTUDIO-30K-VIRALES.md` §2, §7 y §9 (50 de más de 30k: formato, temática, animación, fotos, efectos y color) y `DIRECCION-DE-ARTE.md` §«Carrusel con contexto visual». Consulta
+3. **Lee `references/PROTOCOLO-VIRAL.md` completo y `references/CALIDAD-Y-EVIDENCIA.md` completa** y, antes de diseñar, `references/ESTUDIO-50-VIRALES.md` §2 y §5 (lo que hacen visualmente 50 carruseles de más de 10k likes), `references/ESTUDIO-30K-VIRALES.md` §2, §7 y §9 (50 de más de 30k: formato, temática, animación, fotos, efectos y color) y `DIRECCION-DE-ARTE.md` §«Carrusel con contexto visual». Consulta
    `references/PSICOLOGIA-VIRALIDAD.md` como contexto de hipótesis y `references/FORMATOS.md` como contrato técnico (solo con el motor JSON). Las demás referencias se leen cuando la fase lo indique («Mapa de `references/`», al final).
 4. **Decide el alcance** con lo que pidió el usuario y estos valores por omisión:
 
@@ -138,7 +156,7 @@ Lee `references/FORMATOS.md` y el capítulo pertinente de `PROTOCOLOS-FORMATO.md
 
 ## 3. Tres propuestas textuales, una producción
 
-Prepara como máximo tres fichas siguiendo `CALIDAD-Y-EVIDENCIA.md`: situación, promesa, recompensa literal, ejemplo/prueba, fuentes, diferencia frente al histórico y activos existentes. Compara utilidad, especificidad, evidencia, encaje, novedad y coste. Elige una; si ninguna cumple, corrige el concepto sin imágenes pagadas. No renderices tres formatos ni compres cuatro portadas por rutina.
+Prepara como máximo tres fichas siguiendo `CALIDAD-Y-EVIDENCIA.md`: situación, promesa, recompensa literal, ejemplo/prueba, fuentes, diferencia frente al histórico y activos existentes. Cada una lleva además su `ficha.json` de `PROTOCOLO-VIRAL.md` §5 (`puntaje-viral.py --plantilla`) y su puntaje: solo pasa a guion la que el script deja en «producir»; con guion de más de 10 láminas, se parte en dos piezas. Compara utilidad, especificidad, evidencia, encaje, novedad y coste. Elige una; si ninguna cumple, corrige el concepto sin imágenes pagadas. No renderices tres formatos ni compres cuatro portadas por rutina.
 
 Escribe el guion completo de la elegida y pasa la puerta editorial antes de producir arte. Por API, `scripts/escribir.mjs --formato-plan <imagen-unica|carrusel-5|carrusel-8|referencia>` sigue disponible según el contrato, pero no ejecutar todos los planes por defecto. Usa `--simular carrusel.json` para comprobar render y QA sin pagar API. Los encargos antiguos conservan sus banderas/recibos para reanudar sin repetir gasto.
 
@@ -151,7 +169,7 @@ Sigue el contrato de `references/LAYOUTS.md` (campos y límites exactos) y las r
 
 | Lámina | Rol | Qué hace |
 |---|---|---|
-| 1 | `portada` | Gancho de 4-7 palabras con UNA palabra en `*acento*`, subtítulo con número, chips o imagen que anuncian el recorrido, "Desliza" al pie |
+| 1 | `portada` | Gancho de 4-7 palabras con UNA palabra en `*acento*` (límite del motor JSON; en réplica y pintarrón, `PROTOCOLO-VIRAL.md` §7), subtítulo con número, chips o imagen que anuncian el recorrido, "Desliza" al pie |
 | 2 | `rehook` | Primer ejemplo, prueba o paso que ya paga la promesa. Se entiende sola; no repite la portada |
 | 3…N-2 | `cuerpo` | **Una idea por lámina**, con paso, prueba, ejemplo o criterio; ≤25 palabras de cuerpo como pauta de lectura. Los loops son selectivos; aportar valor temprano |
 | N-1 | `cheatsheet` | Lámina guardable: lista, pasos, prompt o comparativa autocontenida. Es lo que justifica el guardado |
@@ -292,7 +310,8 @@ La carpeta queda así y se la muestras al usuario con el preview:
 Escribe `caption.txt` y `metadata.json` tú (el render no los genera; usa exactamente las claves
 de `templates/metadata.ejemplo.json`: `slug, fecha, tema, tipo, objetivo, look, laminas, hook,
 palabra_clave, entregable, entregable_existe, palabra_clave_conectada, publicaría, referencia,
-indice_qa, veredicto_qa, rondas_qa, imagenes, fuentes, mediciones, notas`; `publicaría` es tu
+indice_qa, veredicto_qa, rondas_qa, imagenes, fuentes, mediciones, notas`, más `arquetipo` y `puntaje_viral`
+(`PROTOCOLO-VIRAL.md` §10); `publicaría` es tu
 veredicto honesto de si lo subirías tal cual, y `palabra_clave_conectada` si el flujo de DM ya
 responde a esa palabra). Cierra con: qué palabra clave hay que conectar en la
 automatización de DM (ManyChat u otra) y si ya existe, qué entregable prometiste y si ya existe,
@@ -310,6 +329,13 @@ Windsor.ai) o `--manual reach=… saves=… shares=… comments=…` desde Insig
 anota `metadata.json` (con `save_rate`, `share_rate` y `like_rate` sobre alcance: se comparan
 tasas, no totales) y actualiza `historico.json`. Antes del siguiente carrusel, lee el histórico:
 compara edades, objetivos y formatos semejantes. ≥3x o <0.5x son alertas internas, no prueba causal; una pieza aislada no convierte un tema en ganador o perdedor. Detalle en `references/MEDICION.md`.
+
+**Cada lunes, toda la cuenta:** `python3 "<skill>/scripts/analizar-desempeno.py" --cuenta <usuario> --carpeta
+<carpeta-de-trabajo> --salida <carpeta-de-trabajo>/_analisis/AAAA-MM-DD --historico` (Graph API con `META_IG_TOKEN`;
+`--help` para las opciones). Escribe `INFORME.md` (medianas por arquetipo, últimos 30 días contra la línea base,
+10 mejores y 10 peores, alertas) y pone al día `historico.json`. Las reglas de decisión que disparan las alertas
+están en `PROTOCOLO-VIRAL.md` §12; quien planea la semana las aplica tal cual. En la casa del autor corre solo los
+lunes a las 09:00.
 
 ## 9. Autoentrenamiento (cada corrección se aprende en el momento)
 
@@ -337,6 +363,7 @@ lote» y el resultado entra a `ANATOMIA-REFERENCIAS.md` y `PROTOCOLOS-FORMATO.md
 | «Más corto» / «10 láminas» | Reestructura sin perder la guardable ni el CTA |
 | «Versión para <otra marca>» | Nueva ficha `MI-MARCA.md` en otra carpeta; nunca mezcles marcas |
 | «Mide este carrusel» | Fase 8 |
+| «Analiza mis carruseles» / «qué carruseles funcionaron» | `scripts/analizar-desempeno.py` sobre toda la cuenta; abre las hojas de las 10 mejores y las 10 peores con visión y explica por arquetipo con `PROTOCOLO-VIRAL.md` §2; compara con `ESTUDIO-RADAR-2026-12.md`; propone la mezcla de la semana |
 | «Empaqueta la skill» | `bash scripts/empaquetar.sh` → `dist/*.skill` para subir a claude.ai |
 | «Haz una serie» | 3-5 carruseles con el mismo look y esqueleto, numerados, un tema por pieza (anota en `notas` que el look se repite a propósito) |
 | «Otro carrusel hoy» | Corre `siguiente-look.mjs`: mira las carpetas hermanas del día, no solo el histórico |
@@ -373,7 +400,9 @@ todo el video (Manuel, 12-nov-2026).
 
 | Archivo | Cuándo |
 |---|---|
-| `CALIDAD-Y-EVIDENCIA.md` | Siempre, completa: es la política vigente |
+| `PROTOCOLO-VIRAL.md` | Siempre, completo: qué se produce, puntaje, mezcla, guion por arquetipo, publicación, medición, rutina |
+| `ESTUDIO-RADAR-2026-12.md` | Al elegir referencia del radar o planear la semana: qué hacen las cuentas con alto engagement del nicho |
+| `CALIDAD-Y-EVIDENCIA.md` | Siempre, completa: es la política vigente en evidencia, fuentes y gasto |
 | `DIRECCION-DE-ARTE.md` | Antes de diseñar: §«Pintarrón» sin referencia; las correcciones con fecha y §«Fotos de estudio» en cualquier estilo; §1 a §5 solo con el motor JSON |
 | `AVATARES.md` | Al generar o elegir la cara dibujada (pintarrón incluido) |
 | `REFERENCIAS-ENTRADA.md` | Cuando hay link, captura o post ajeno: ficha, §«Réplica de estilo» y §«Estudio en lote» |

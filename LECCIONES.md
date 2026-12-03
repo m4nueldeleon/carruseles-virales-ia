@@ -4,6 +4,35 @@ Bitácora de lo que se aprendió usando la skill: qué pasó → qué se aprendi
 archivo. La más nueva arriba. Las correcciones del usuario se escriben en el momento en el archivo de
 `references/` que corresponde (SKILL.md §9); aquí queda el registro de qué cambió y por qué.
 
+## 3-dic-2026 · Protocolo viral: el arquetipo decide, y ahora un script lo hace cumplir
+- **Qué pasó:** Manuel pidió analizar a fondo todo lo publicado y compararlo con las cuentas de alto engagement. Se
+  midieron 87 carruseles por la Graph API y 22 días del radar del agente diario. El recurso concreto de IA (A) guarda
+  2.54 % de mediana; la opinión abstracta 0.87 %, la curiosidad fuera de nicho 0.20 % y lo personal 0.05 %. En
+  noviembre solo 7 de 34 piezas fueron A (21 %, contra 44 % de mayo a julio) y la mediana de guardados bajó de
+  1.40 % a 0.90 %. La auditoría de septiembre ya decía qué temas jalan y nada la hacía cumplir.
+- **Qué se aprendió:** el radar que elige por likes ajenos trae opinión y curiosidad; una regla escrita que nadie
+  verifica no cambia la mezcla. El criterio tiene que ser una puerta que calcula un script, no un juicio del modelo.
+- **Reglas nuevas:** `references/PROTOCOLO-VIRAL.md` (arquetipos, puntaje, mezcla semanal 4 A + 1 B + 1 C + 1 de
+  alcance, guion por arquetipo, portada, publicación, medición, modelos por paso, rutina) y
+  `references/ESTUDIO-RADAR-2026-12.md` (benchmark). Scripts nuevos: `scripts/puntaje-viral.py` (vetos + 100 puntos,
+  producir ≥ 70) y `scripts/analizar-desempeno.py` (toda la cuenta por la Graph API, por arquetipo, alertas,
+  `historico.json`). `SKILL.md`: sección «Protocolo viral», fase 0 lee el protocolo, fase 3 con ficha y puntaje, fase 7
+  con `arquetipo` y `puntaje_viral` en `metadata.json`, fase 8 con la medición de los lunes, pedido «analiza mis
+  carruseles». `templates/metadata.ejemplo.json` con las dos claves nuevas.
+- **Fuera de la skill (casa del autor):** el radar del agente diario descarta F y G y pondera por arquetipo; su
+  recomendador llena `ficha.json` y el puntaje lo calcula `puntaje-viral.py`; el publicador reintenta fallas
+  pasajeras, da por publicada una pieza que salió pese al timeout, mueve sola al siguiente hueco lo que frena el tope
+  y deja pasar series que comparten portada; la medición corre sola los lunes a las 09:00.
+- **Revisión independiente (agente revisor, solo lectura):** encontró que los vetos fallaban abiertos si la ficha
+  traía "sí" en lugar de `true`, que una opinión (E) con todo en sí llegaba a 70 y salía «producir», que el histórico
+  duplicaba y pisaba la clasificación a mano, y que una reprogramación fallida podía perder la pieza. Todo se arregló
+  antes del commit: la ficha mal llenada sale con código 3, la E lleva veto, el histórico conserva lo manual y escribe
+  atómico, el encolado valida la fecha y el plist viejo solo se borra si el nuevo quedó.
+- **Benchmark del radar:** 395 carruseles de 28 cuentas. Confirma el orden (recurso y caso real arriba; noticia plana y
+  dump de eventos abajo) y corrige dos reglas propias: la portada no tiene que ser de 4-7 palabras (8 a 25 en total,
+  gancho ≤ 14) y la cifra en portada no separa en el nicho. Nuevo: la palabra clave única por carrusel multiplica los
+  comentarios por 15 y repetir tema en 30 días lo desgasta.
+
 ## 28-nov-2026 · Revisión general de la skill: pintarrón escrito, mapa de motores y modelos en un punto
 - **Qué pasó:** en la revisión de todas las skills salió que el estilo pintarrón del 24-nov solo vivía en la memoria
   de la laptop (el mini, la guardia y Codex no lo conocían), que el modo réplica depende de un render que está fuera
