@@ -58,7 +58,13 @@ Regla de desempate: si una pieza cabe en dos, gana la letra que esté más arrib
   Una noticia que caduca (B del día) puede cambiar de lugar con la A de ese día; nada más se mueve sin razón escrita.
 - **Series:** una A puede ser serie de 2 partes (parte 2 al día siguiente); la parte 2 cuenta como otra A.
 - **Un tema no se repite antes de 30 días** en la misma cuenta (radar: «cuaderno negro» 3 veces en 6 días, 1.79x →
-  1.25x → 0.52x). Una serie anunciada como tal no cuenta como repetición.
+  1.25x → 0.52x). Una serie anunciada como tal no cuenta como repetición. La regla se aplica también **contra lo
+  ya programado**, no solo contra lo publicado: al planear se revisa la fila entera junta (3-dic-2026: la fila de
+  diciembre traía dos «8 habilidades», dos pirámides de herramientas, dos de skills de Claude y tres ganchos «se nota
+  que es IA» en cuatro días). Un mismo gancho con otro tema se separa al menos 7 días.
+- **Lo que caduca sale primero:** una pieza con año en el título («2026», «antes de 2027») sale antes de que cambie
+  el año; una de temporada, antes de la fecha; una noticia (B), en su viernes más cercano. Las partes de una serie,
+  en días seguidos. Los días festivos (24, 25 y 31-dic, 1-ene) son los primeros huecos que se dejan vacíos.
 - **Fila de reserva:** siempre debe haber al menos 7 piezas aprobadas y programadas por delante. Si baja de 7, la
   producción del día es de reserva (A atemporales), no de noticia.
 - **Tope técnico** de la cuenta: 3 publicaciones de feed en 24 h y 3 h entre una y otra (en la casa del autor lo

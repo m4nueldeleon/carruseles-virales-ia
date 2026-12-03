@@ -4,6 +4,15 @@ Bitácora de lo que se aprendió usando la skill: qué pasó → qué se aprendi
 archivo. La más nueva arriba. Las correcciones del usuario se escriben en el momento en el archivo de
 `references/` que corresponde (SKILL.md §9); aquí queda el registro de qué cambió y por qué.
 
+## 3-dic-2026 (noche) · La fila programada también se planea con el protocolo
+- **Qué pasó:** el usuario pidió acomodar las fechas «para que sea más viral». La fila de diciembre, armada pieza por
+  pieza en noviembre, rompía el protocolo sin que nadie lo viera: temas repetidos a días de distancia, una serie de 2
+  partes separada 4 días, un reel ocupando el lugar del carrusel, piezas «2026» que habrían salido en enero y 6 de
+  opinión o meme en el feed.
+- **Qué cambió:** PROTOCOLO-VIRAL §3: los 30 días se miden también contra lo programado, mismo gancho a 7 días,
+  lo que caduca sale primero, series en días seguidos y los festivos son los primeros huecos. La fila se replaneó
+  entera: E y F fuera del feed, noticias en su viernes, reels animados a su propia hora cada 2 días.
+
 ## 3-dic-2026 (tarde) · Rescate de piezas sin programar: copias de iCloud y fechas que caducan
 - **Qué pasó:** en el tablero de correcciones, el usuario dejó las 20 piezas «Se queda» sin cambios. Al prepararlas
   salieron dos fallas que no eran de diseño: (1) una pieza «tenía 14 láminas» y eran 7, porque la sincronización de
