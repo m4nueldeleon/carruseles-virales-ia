@@ -14,13 +14,19 @@ import { costeDeUso, lineaDeUso, sumarUso, USO_VACIO } from './costes.mjs';
 // respaldo cuando la cuenta directa se queda sin saldo, sin tocar una línea del resto del código.
 export const API = process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com/v1/messages';
 export const VERSION_API = '2023-06-01';
-// La última versión de Opus disponible en la API; ANTHROPIC_MODEL la sobreescribe sin tocar código.
-export const MODELO_POR_OMISION = process.env.ANTHROPIC_MODEL || 'claude-opus-5';
+// ── ÚNICO punto de la skill donde se fija un ID de modelo (verificado el 28-nov-2026: familia 5.5). ──
+// escribir.mjs, leer-imagen.mjs y worker/lib/config.mjs leen de aquí; al cambiar de familia se cambian estas dos
+// líneas y nada más. Las tablas de precios (lib/costes.mjs y worker/lib/costos.mjs) casan por prefijo de familia,
+// así que una versión menor hereda el precio de su familia: al subir de familia, confirma ahí los precios.
+export const ID_MODELO_ESCRITOR = 'claude-opus-5-5';
+export const ID_MODELO_AUXILIAR = 'claude-sonnet-5-5';
+// El Opus vigente escribe el carrusel; ANTHROPIC_MODEL lo sobreescribe sin tocar código.
+export const MODELO_POR_OMISION = process.env.ANTHROPIC_MODEL || ID_MODELO_ESCRITOR;
 // El modelo de las tareas auxiliares: elegir un formato de una lista de ocho y leer una captura de
 // referencia. Ninguna de las dos escribe el carrusel, así que no hace falta el modelo caro. Sonnet 5 cuesta
 // 2.5 veces menos y en las pruebas acertó el formato y devolvió la ficha de visión COMPLETA, que con Opus 5
 // salía truncada. Haiku es aún más barato pero falló al clasificar una noticia: no se pone por omisión.
-export const MODELO_AUXILIAR_POR_OMISION = process.env.ANTHROPIC_MODELO_AUXILIAR || 'claude-sonnet-5';
+export const MODELO_AUXILIAR_POR_OMISION = process.env.ANTHROPIC_MODELO_AUXILIAR || ID_MODELO_AUXILIAR;
 export const TIMEOUT_MS = 180_000;
 // Red de seguridad, no ahorro: se cobra lo generado, no lo reservado, así que bajar el techo no ahorra un
 // centavo. Solo sirve para cortar una respuesta desbocada… y para eso tiene que ir acorde a lo que la
@@ -85,7 +91,7 @@ function deArchivo(carpeta, variable) {
 
 // La llave, por orden: la de Anthropic (variable o ~/.anthropic-cli/.env) y, si no hay, la de OpenRouter
 // (variable o ~/.openrouter-cli/.env), que sirve el mismo endpoint. Quien use la de OpenRouter tiene que
-// apuntar ANTHROPIC_BASE_URL a su gateway; el modelo se nombra con prefijo («anthropic/claude-opus-5»).
+// apuntar ANTHROPIC_BASE_URL a su gateway; el modelo se nombra con prefijo («anthropic/» + el ID).
 export function leerLlave() {
   if (process.env.ANTHROPIC_API_KEY) return process.env.ANTHROPIC_API_KEY.trim();
   const anthropic = deArchivo('.anthropic-cli', 'ANTHROPIC_API_KEY');

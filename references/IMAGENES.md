@@ -121,6 +121,23 @@ Trampas conocidas de los modelos:
 - Los trabajos son asíncronos. Genera en tandas de 8 o menos y espera el resultado; si mandas más en paralelo, los extras rebotan por límite de tasa.
 - Para consistencia entre láminas, pasa la primera imagen aprobada como referencia de estilo a las siguientes (imagen de entrada + mismo prompt base).
 
+### Modelos de Higgsfield: la función manda, el nombre se confirma
+
+Los nombres de modelo de este documento, de `AVATARES.md`, `DIRECCION-DE-ARTE.md`, `FORMATOS.md` y
+`PROTOCOLOS-FORMATO.md` son los que existían el día que se escribió cada receta, y Higgsfield los renombra. Antes de
+generar, confirma el vigente con `models_explore` (MCP) o la lista de modelos de la CLI, pide la **función** y anota
+en `imagen.prompt` el nombre que de verdad se usó.
+
+| Función | Nombre que cita la receta | Última vez que se vio en uso |
+|---|---|---|
+| Ilustración, ícono 3D o personaje con fotos de referencia | `nano_banana_pro` | 2026-09-06: ya se servía como `nano_banana_2`. **24-nov-2026: `nano_banana_2_1`** (avatares de pintarrón; 2 créditos, 2k, 4:5) |
+| Personaje 3D con parecido, escenas ilustradas, réplica con la referencia | `gpt_image_2` (calidad `high`) y `gpt_image_2_5` | 19-oct a 12-nov-2026; sin confirmar después |
+| Retrato fotorrealista del personaje entrenado | `soul_2` + `soul_id` | oct-2026; sin confirmar después |
+| Escena o fondo sin persona | `soul_location` | sept-2026; sin confirmar después |
+
+Con dos cuentas de Higgsfield, lo generado o subido en una no existe en la otra: subir la referencia, generar,
+consultar y descargar van con la misma. El personaje entrenado (Soul) vive solo en la cuenta donde se entrenó.
+
 ## 4. Proporción y tamaño
 
 El render sale a escala 2 (`--escala 2` por omisión): una lámina 4:5 se captura a 2160 × 2700. La imagen de origen debe aguantar ese tamaño sin verse borrosa.

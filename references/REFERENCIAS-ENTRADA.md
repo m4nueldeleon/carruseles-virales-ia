@@ -2,7 +2,35 @@
 
 Este documento explica cómo convertir cualquier entrada (un tema, un link, una captura o un carrusel tuyo anterior) en un `carrusel.json` válido para esta skill. Lo lee Claude antes de escribir la primera lámina, y lo puede seguir una persona a mano.
 
-Regla base: la referencia te da el ángulo y la estructura. El texto, las imágenes y el diseño se hacen de cero, en la voz de `templates/MI-MARCA.md`.
+Regla base: la referencia te da el ángulo, la estructura **y el estilo creativo**. El texto y las imágenes se hacen de cero, en la voz de `templates/MI-MARCA.md`; el diseño se replica (ver §«Réplica de estilo», Manuel 22-nov-2026).
+
+## Réplica de estilo (Manuel, 22-nov-2026)
+
+Cuando el carrusel nace de un post viral ajeno, la personalidad visual de ese post es parte de por qué funcionó.
+Pasarlo por una plantilla propia (el molde oscuro con avatar Pixar del agente) le quitó la personalidad a los tres
+del 22-nov: «no me gusta que los tres no tengan personalidad. Quiero que identifiques más el estilo creativo de cada
+uno y que lo repliques tal cual… solo para que tengan nuestro branding, o bueno, mi imagen».
+
+1. **Ficha de estilo antes de escribir** (`ficha-estilo.md`): proporción; retícula (dónde va foto, texto, firma);
+   tipografías (familia, peso, mayúsculas, tamaño relativo) con su equivalente en Google Fonts (nunca Fraunces ni
+   Playfair); colores medidos (fondo, texto, acento); tratamiento de foto (a sangre, degradado a negro, círculo
+   insertado, esquinas redondeadas, panel de color); elementos recurrentes (píldoras, flecha, «desliza»); número
+   de láminas, densidad de texto y ritmo.
+2. **Se replica todo eso tal cual**, con HTML propio por lámina (`laminas/NN.html` + `_referencias-manuel/_harness/render.mjs`),
+   no con un molde de la casa. Tres carruseles del mismo día se ven distintos porque sus referencias lo son.
+   Ese `render.mjs` **no viene en esta skill**: vive en la carpeta privada `Carruseles/` del workspace y solo corre
+   en macOS (ruta, uso y requisitos en `SKILL.md` §«Dónde corre»). No pasa por `qa.mjs`: su puerta es la revisión
+   manual de `SKILL.md` §6.
+3. **Lo que cambia por la marca:** su logo o nombre → «Manuel de León»/@manueldeleonmjr en el mismo lugar y tamaño;
+   su perfil → captura real del de Manuel; la persona o mascota protagonista del círculo/foto → foto real de Manuel
+   (recortes con sus reglas). El estilo de Manuel sigue la referencia: si la referencia es fotográfica, fotos
+   reales; si es ilustrada, ilustración. Los colores se quedan como en la referencia salvo que Manuel diga otra cosa.
+4. **Lo que nunca se toma:** su texto (ni traducido línea por línea), sus fotos (salvo remix de un momento con
+   crédito) y personas ajenas, menores o temas sensibles de la referencia.
+5. Revisión final: la versión puesta al lado de la referencia debe parecer del mismo autor.
+6. **Referencia de puras letras** (sin foto, personaje ni ilustración que replicar): no se entrega una réplica de
+   solo texto. Va en pintarrón, con el monito del usuario (`DIRECCION-DE-ARTE.md` §«Pintarrón»; Manuel, 24-nov-2026,
+   al ver una réplica así: «mi estilo es que sean monitos dibujados…»).
 
 ## Las 4 entradas y qué produce cada una
 
@@ -17,7 +45,7 @@ Cualquiera de las cuatro termina en el mismo lugar: una ficha de referencia guar
 
 ## (a) Tema en texto
 
-Es la entrada más corta y la más peligrosa: sin referencia, Claude tiende a escribir un carrusel genérico. Antes de escribir, responde por escrito:
+Es la entrada más corta y la más peligrosa: sin referencia, Claude tiende a escribir un carrusel genérico. Sin referencia el estilo visual es pintarrón (`DIRECCION-DE-ARTE.md` §«Pintarrón»), no un look de la casa. Antes de escribir, responde por escrito:
 
 1. Quién lo va a guardar y para qué lo va a usar el lunes.
 2. Qué número, herramienta o nombre buscable va en la portada.
@@ -149,7 +177,8 @@ Qué se replica y qué no:
 |---|---|
 | El ángulo (la idea central, reformulada) | El texto de las láminas, ni traducido ni parafraseado línea por línea |
 | La estructura por roles y el número aproximado de láminas | Las imágenes, capturas o ilustraciones de la referencia |
-| La fórmula del gancho (no la frase) | El diseño exacto: mismos colores, misma tipografía, misma composición |
+| La fórmula del gancho (no la frase) | Su logo, su nombre o su perfil (van los de Manuel) |
+| El estilo creativo: retícula, tipografía, colores, tratamiento de foto, ritmo (§«Réplica de estilo») | Personas ajenas o menores que salen en sus fotos |
 | El mecanismo psicológico | Los logos de terceros en portada sin permiso (riesgo de derechos) |
 | El tipo de CTA (palabra clave, guardar, comentar) | Las cifras ajenas sin fuente |
 

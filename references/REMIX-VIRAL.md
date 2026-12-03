@@ -2,7 +2,7 @@
 
 Para cuando el usuario manda el link de un post que está explotando en otra cuenta (un campeón, un lanzamiento, un
 momento del día) y quiere **su propia versión**: las fotos reales del momento, un ángulo que le sirva a su audiencia y
-su voz. No es copiar: se toma el momento y sus fotos con crédito; el texto, el arco y el diseño son tuyos.
+su voz. No es copiar: se toma el momento y sus fotos con crédito; el texto y el arco son tuyos. El estilo visual del post se replica tal cual con la firma de Manuel (Manuel, 22-nov-2026; `REFERENCIAS-ENTRADA.md` §«Réplica de estilo»).
 
 Caso base (2-nov-2026): Kimi Antonelli campeón del mundo de F1. Dos posts de @f1: él de niño con Max Verstappen y con
 Lewis Hamilton, y el podio en el que los dos lo cargan en hombros; el segundo, 2018 junto a un Mercedes y 2026 encima

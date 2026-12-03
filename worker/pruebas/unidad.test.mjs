@@ -9,6 +9,7 @@ import path from 'node:path';
 import { decidirFormatos, detectarLogos, recortarTema } from '../lib/entrada.mjs';
 import { extraerCaption, humanizarMotivo, limpiarTitulo, leerResumenEscribir, listarSlides, crearZip } from '../lib/salida.mjs';
 import { cargarConfig, diagnosticar, APPS_POR_OMISION } from '../lib/config.mjs';
+import { ID_MODELO_ESCRITOR } from '../../scripts/lib/anthropic.mjs';
 import { motivoDeSalida, ultimaLinea } from '../lib/procesos.mjs';
 import { ipInterna, nombreProhibido, revisarEnlace, traerSeguro, MENSAJE_BLOQUEO, MENSAJE_MUCHOS_SALTOS } from '../lib/red.mjs';
 import { PRECIOS, costoDeUso, crearContador, leerPreciosDeTexto, leerUso, mezclarPrecios, normalizarTtl, preciosDe } from '../lib/costos.mjs';
@@ -78,7 +79,7 @@ test('listarSlides ignora copias y crearZip arma un zip plano', async () => {
 test('cargarConfig aplica valores por omisión y banderas', () => {
   const c = cargarConfig(['--una-vez', '--simular'], { SKILL_DIR: '/s', PRIVADO_DIR: '/p', TRABAJO_DIR: '/t', WORKER_INTERVALO_S: 'abc' });
   assert.equal(c.intervaloS, 15);
-  assert.equal(c.modelo, 'claude-opus-5');
+  assert.equal(c.modelo, ID_MODELO_ESCRITOR);   // el ID vive en un solo punto: scripts/lib/anthropic.mjs
   assert.equal(c.bancoDir, '/p/assets/fotos/reales');
   assert.ok(c.unaVez && c.simular && c.sinSubir);
   assert.equal(diagnosticar(c)[0], 'La skill del servidor no tiene scripts/escribir.mjs');

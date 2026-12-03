@@ -6,6 +6,10 @@ Este documento se lee antes de escribir `carrusel.json`, no después de renderiz
 
 La medida manda sobre el gusto. Cada regla trae un número para que se pueda contar.
 
+**Antes del look, el estilo.** Con una referencia se replica su estilo creativo (`REFERENCIAS-ENTRADA.md` §«Réplica de
+estilo», Manuel 22-nov-2026). Sin referencia, el estilo por omisión es §«Pintarrón» de este documento (Manuel,
+24-nov-2026). Los 6 looks de §2 quedan para cuando el usuario los pide por nombre o una serie ya los usa.
+
 ## 1. El look por omisión de la IA está prohibido
 
 Cuando a un modelo se le pide "un carrusel bonito" sin más, produce siempre lo mismo: fondo crema o beige (`#f5f1ea`, `#faf7f1`, `#efeae0`), acento latón u ocre (`#b08947`, `#bc7c3a`), texto espresso, titular en `Fraunces` o `Instrument Serif`, tarjetas de vidrio con borde translúcido, un resplandor difuminado detrás del título y un epígrafe en versalitas arriba de cada lámina. Se ve "premium" en la primera pieza y hace invisible a la marca en la quinta, porque miles de cuentas publican exactamente eso.
@@ -315,6 +319,66 @@ animaciones, gráficos, efectos, muñecos en 3D, animados, dibujados, avatar mí
 
 Casos: `Carruseles/2026-11-03-gates-musk-comprobantes/` y `Carruseles/2026-11-03-dueno-peligroso-ia/` (la v1 de
 cada uno en `_v1/`). Plantilla: `templates/tematico-fotos/` (v2; la anterior en `_v1-3x4/`), campos en `CAMPOS.md`.
+
+## Pintarrón: el estilo por omisión cuando no hay referencia (Manuel, 24-nov-2026)
+
+Manuel, 24-nov-2026, al ver un carrusel de solo texto: «mi estilo es que sean monitos dibujados, así como si fueran en
+un pintarrón, pero que tengan el avatar de Manuel». Por qué: el carrusel de puras letras no tiene personalidad; su
+marca es el monito suyo. Vale para todo carrusel sin referencia ilustrada que replicar, hecho a mano o por el agente
+diario. Si la referencia trae un estilo propio (foto, personaje, ilustración), manda la réplica tal cual
+(`REFERENCIAS-ENTRADA.md` §«Réplica de estilo»).
+
+No es el «pizarrón» verde con gis del 4-nov-2026 (memes y reacciones, punto 6 de esa lista): pintarrón es pizarra
+blanca y plumón.
+
+**Cómo se ve** (primer ejemplo, 24-nov-2026: `Carruseles/replica-carruseles/carruseles/2026-11-24-pedidos-ia-negocio/pintarron/`,
+capa privada; ahí está también su generador de láminas):
+
+- Fondo blanco liso, 4:5 (1080x1350). Tres tintas de plumón: marino `#1B2A3D` para el texto, azul `#2F80ED` para el
+  acento y lo correcto, rojo `#E03131` para lo incorrecto y el subrayado de la firma.
+- Titulares en `Permanent Marker`, mayúsculas, con una palabra en azul; cuerpo en `Kalam` 700. Las dos son de Google
+  Fonts y son la excepción de este estilo a las 9 familias de §1: letra de plumón, no una serif «editorial».
+- **Un monito por lámina:** el avatar del usuario dibujado a plumón, de la cintura para arriba, centrado abajo y con
+  el borde de abajo pegado al borde de la lámina, en una pose que actúa la idea (saluda en la portada, se rasca la
+  cabeza con un signo de interrogación, revisa el celular, sostiene la tabla, señala la lista, apunta al lector en el
+  cierre). Mismo personaje y mismo trazo en todas.
+- Cajas y botones con trazo de plumón: borde de 7 px, esquinas desiguales y un filtro de turbulencia que lo vuelve
+  irregular. Para comparar, «ASÍ NO» en rojo con ✕ contra «MEJOR ASÍ» en azul con ✓; la lámina guardable es una lista
+  con ✓ azul y renglón punteado; el CTA, un botón de trazo.
+- Firma `@usuario` abajo a la izquierda con subrayado rojo en todas las láminas; «Desliza →» en la portada y
+  `n/total` en las demás.
+- Tamaños del ejemplo: titular de portada 150 px, titulares de cuerpo 84 a 112 px, cuerpo 44 a 54 px (nunca menos
+  de 38), monito de 560 a 760 px de alto. El texto va arriba y el monito abajo: ni mitad inferior vacía ni texto
+  encima de la cara.
+- Todo el texto por código; el dibujo no lleva letras.
+
+**Receta**
+
+1. Guion con las reglas de copy de `SKILL.md` §4: una idea por lámina, portada, cuerpo, lámina guardable y CTA.
+2. Una pose por lámina. Avatares con `AVATARES.md` §«Avatar de pintarrón» (plumón, sin barba, cintura arriba, fondo
+   blanqueado), guardados en `<carpeta-del-carrusel>/avatares/`.
+3. Un HTML autónomo por lámina en `<carpeta-del-carrusel>/laminas/NN.html` (1080x1350, `overflow:hidden`). Base de
+   estilos:
+
+```css
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Kalam:wght@700&display=block');
+html,body{width:1080px;height:1350px;overflow:hidden;background:#fff}
+body{position:relative;font-family:'Kalam',cursive;color:#1B2A3D}
+.wrap{position:absolute;left:70px;right:70px;top:70px;text-align:center}            /* texto arriba */
+h1{font-family:'Permanent Marker',cursive;font-weight:400;text-transform:uppercase;line-height:1.02}
+.ac{color:#2F80ED}                                                                  /* la palabra en acento */
+.av{position:absolute;bottom:0;left:50%;transform:translateX(-50%);mix-blend-mode:multiply} /* monito pegado abajo */
+.box{border:7px solid;border-radius:14px 22px 16px 20px;filter:url(#rugoso)}        /* caja de plumón */
+.pie{position:absolute;bottom:38px;left:60px;font-family:'Permanent Marker';font-size:30px} /* @usuario */
+/* en el body: <svg width="0" height="0"><filter id="rugoso"><feTurbulence type="fractalNoise"
+   baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg> */
+```
+
+4. Render con el motor de HTML por lámina (`SKILL.md` «Dónde corre») y la revisión manual de `SKILL.md` §6: sin
+   «⚠ desborda», cada PNG abierto, el monito sin piernas ni pantalón a la vista y sin caja gris alrededor (si se ve,
+   el fondo del dibujo no quedó blanco).
+
+Las correcciones que Manuel haga a este estilo se escriben aquí en el mismo turno (`SKILL.md` §9).
 
 ## 7. Tamaño: lo que usan los carruseles que más funcionan
 

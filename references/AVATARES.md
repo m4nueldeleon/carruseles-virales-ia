@@ -63,6 +63,34 @@ animación sí conservó el parecido y quedó aprobado; `gpt_image_2_5` lo sacó
 genérica, y el Soul lo devuelve fotorrealista. Si se pide un avatar 3D, probar primero esa receta
 y auditar cada cuadro nuevo contra el aprobado (sin cambiarle rasgos ni vestuario).
 
+## Avatar de pintarrón (plumón) · Manuel, 24-nov-2026
+
+El monito del estilo por omisión (`DIRECCION-DE-ARTE.md` §«Pintarrón»): la cara del usuario dibujada a plumón, como
+caricatura de pizarra blanca. No sigue la tabla «un estilo por look»: es su propio estilo y no cambia con el look.
+
+- **Referencias, en este orden:** primero el **avatar maestro** de pintarrón (el primero que se generó y se revisó
+  contra las fotos; da el trazo y mantiene al mismo personaje) y detrás dos recortes reales nítidos. En el banco de
+  Manuel: `real-18` y `real-22` de `assets/fotos/reales/recortes/`. Sin maestro todavía: se genera uno en pose neutra
+  desde los dos recortes, se compara con las fotos y ese queda de 1.ª referencia para todas las poses.
+- **Modelo:** el de ilustración con referencias de Higgsfield; el 24-nov-2026 fue `nano_banana_2_1` (2 créditos por
+  imagen, `2k`, `4:5`). Confirma el nombre vigente antes de generar (`IMAGENES.md` §«Modelos de Higgsfield»).
+- **Descríbelo con los rasgos que se ven en las fotos, no de memoria.** Manuel: pelo corto, oscuro y rizado, **sin
+  barba**. El primer intento, con «calvo y barba», devolvió a otra persona.
+- **Siempre de la cintura para arriba**, sin piernas ni pantalón en cuadro, pensado para ir con el borde de abajo
+  pegado al borde de la lámina (misma regla que las fotos de estudio y las escenas generadas).
+- **Pose con verbo** (tabla de arriba) y, si ayuda, un accesorio pequeño dibujado (signo de interrogación, celular
+  con globo, tabla, lista). Sin letras dentro del dibujo.
+- **Fondo blanco, y blanqueado antes de componer:** el blanco que entrega el modelo no es `#fff` puro y deja una caja
+  gris sobre la lámina. Se lleva a blanco puro (o se recorta con transparencia) y se compone con
+  `mix-blend-mode:multiply`.
+- Molde de prompt (ajusta pose y rasgos): `"Hand-drawn whiteboard marker cartoon of the man in the reference images,
+  same character and line style as the first reference. Short dark curly hair, clean-shaven, no beard. Waist-up only,
+  nothing below the waist in frame, <pose con verbo>, plain t-shirt. Bold marker outlines, simple marker shading,
+  pure white background. No text, no letters, no logo, no watermark."`
+- Subir las referencias, generar y descargar van con la misma cuenta de Higgsfield. Las poses que sirvan se registran
+  con `banco-fotos.py avatar <archivo> --estilo pintarron --look pintarron --pose "<pose>"` (los dos campos son texto
+  libre) para no pagarlas dos veces.
+
 ## Receta (Higgsfield, desde Claude Code)
 
 1. **Referencias**: 2-3 fotos reales del banco (`assets/fotos/reales/`), nítidas, fondo liso,

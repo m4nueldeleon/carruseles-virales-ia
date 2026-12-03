@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PRECIOS, leerPreciosDeTexto, mezclarPrecios, normalizarTtl } from './costos.mjs';
+// El ID del modelo se fija en un solo punto de la skill (scripts/lib/anthropic.mjs); aquí no se escribe ninguno.
+import { ID_MODELO_ESCRITOR } from '../../scripts/lib/anthropic.mjs';
 
 const DIR_WORKER = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -54,9 +56,9 @@ export function cargarConfig(argv = process.argv.slice(2), env = process.env) {
     supabaseUrl: (env.SUPABASE_URL || '').replace(/\/+$/, ''),
     supabaseKey: env.SUPABASE_SERVICE_ROLE_KEY || '',
     anthropicKey: env.ANTHROPIC_API_KEY || '',
-    modelo: env.ANTHROPIC_MODEL || 'claude-opus-5',
+    modelo: env.ANTHROPIC_MODEL || ID_MODELO_ESCRITOR,
     // El modelo de las llamadas auxiliares (elegir formato, leer una captura de referencia): clasifican y
-    // describen, no escriben el carrusel. Vacío = el que traiga la skill por omisión (claude-sonnet-5).
+    // describen, no escriben el carrusel. Vacío = el auxiliar que traiga la skill por omisión (Sonnet).
     modeloAuxiliar: env.ANTHROPIC_MODELO_AUXILIAR || '',
     // Cuánto razona el modelo antes de escribir; sin esto Opus 5 razona al máximo y se come la salida.
     esfuerzo: env.ESCRIBIR_ESFUERZO || '',

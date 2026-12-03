@@ -7,7 +7,7 @@
 // cliente que escribir.mjs (misma llave, timeout y reintento).
 //
 //   node scripts/leer-imagen.mjs <imagen|carpeta> [--out referencia.md] [--append] [--modelo <id>] [--max 10]
-//   --modelo    por omisión el auxiliar (claude-sonnet-5, o la variable ANTHROPIC_MODELO_AUXILIAR)
+//   --modelo    por omisión el auxiliar (el Sonnet fijado en lib/anthropic.mjs, o la variable ANTHROPIC_MODELO_AUXILIAR)
 //                                [--contexto "texto"] [--dry-run] [--json]
 //   --out       archivo .md destino (por omisión referencia.md junto a la imagen o dentro de la carpeta)
 //   --append    conserva el archivo y sustituye o añade solo la sección «## Lectura visual»

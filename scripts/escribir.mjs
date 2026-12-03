@@ -44,8 +44,8 @@
 //                                   assets/img/logos-<a>-mas-<b>.png (dos tarjetas + «+» del acento del look). Si la API falla,
 //                                   se sigue sin ese logo y queda en faltantes
 // MODELO Y SALIDA
-//   --modelo <id>                   por omisión claude-opus-5 (o la variable ANTHROPIC_MODEL)
-//   --modelo-auxiliar <id>          modelo de la llamada que elige el formato (por omisión claude-sonnet-5, o la
+//   --modelo <id>                   por omisión el Opus fijado en lib/anthropic.mjs (o la variable ANTHROPIC_MODEL)
+//   --modelo-auxiliar <id>          modelo de la llamada que elige el formato (por omisión el Sonnet de lib/anthropic.mjs, o la
 //                                   variable ANTHROPIC_MODELO_AUXILIAR). No escribe el carrusel: solo clasifica
 //   --esfuerzo <low|medium|high|xhigh|max>
 //                                   cuánto razona el modelo antes de escribir (por omisión low, o ESCRIBIR_ESFUERZO).

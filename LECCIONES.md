@@ -4,6 +4,50 @@ Bitácora de lo que se aprendió usando la skill: qué pasó → qué se aprendi
 archivo. La más nueva arriba. Las correcciones del usuario se escriben en el momento en el archivo de
 `references/` que corresponde (SKILL.md §9); aquí queda el registro de qué cambió y por qué.
 
+## 28-nov-2026 · Revisión general de la skill: pintarrón escrito, mapa de motores y modelos en un punto
+- **Qué pasó:** en la revisión de todas las skills salió que el estilo pintarrón del 24-nov solo vivía en la memoria
+  de la laptop (el mini, la guardia y Codex no lo conocían), que el modo réplica depende de un render que está fuera
+  del repo y sin puerta de calidad, y que los IDs de modelo estaban fijos en tres archivos y una familia atrás.
+- **`SKILL.md`:** descripción nueva (4:5, pintarrón, fronteras con `clase-a-youtube` y `sinergeticos-ads-expert`; sale
+  la versión con fecha del frontmatter); secciones nuevas «Qué estilo manda y con qué motor» (árbol de decisión y
+  tabla de los siete motores con su estado), «Dónde corre» (dependencia de la capa privada `Carruseles/`, solo
+  macOS) y «Mapa de `references/`»; §5 sin nombres fijos de Higgsfield; §6 con la puerta manual de réplica y
+  pintarrón; §7 con el candado de publicación; tabla de pedidos corregida («§3b», «las 8 fases», «3 portadas»).
+- **`references/`:** `DIRECCION-DE-ARTE.md` §«Pintarrón», `AVATARES.md` §«Avatar de pintarrón», `REFERENCIAS-ENTRADA.md`
+  (dependencia del render y referencia de puras letras → pintarrón), `IMAGENES.md` §«Modelos de Higgsfield».
+- **Modelos de la API:** el ID se fija solo en `scripts/lib/anthropic.mjs` (familia 5.5, 28-nov-2026);
+  `worker/lib/config.mjs` lo importa y `worker/.env.ejemplo` va vacío. Sin probar con una llamada real.
+- **Pendiente:** traer el render de HTML por lámina y un generador de pintarrón a `scripts/` con su QA (hoy es capa
+  privada), y que el agente diario use pintarrón cuando la referencia es de puras letras.
+
+## 24-nov-2026 · Pintarrón: el estilo propio cuando no hay referencia ilustrada
+- **Qué pasó:** Manuel vio una réplica de solo texto («5 pedidos de tu negocio a la IA») y dijo: «mi estilo es que
+  sean monitos dibujados, así como si fueran en un pintarrón, pero que tengan el avatar de Manuel».
+- **Qué se aprendió:** el carrusel de puras letras no tiene personalidad; su marca es el monito suyo. El primer
+  avatar, descrito «calvo y con barba», salió otra persona: es pelo corto, oscuro y rizado, sin barba. El fondo del
+  dibujo se blanquea antes de componer o deja caja.
+- **Regla nueva:** sin referencia ilustrada que replicar, el estilo por omisión es pintarrón (avatar en plumón de la
+  cintura para arriba, pegado al borde de abajo; Permanent Marker + Kalam; HTML por lámina). Con referencia sigue
+  mandando la réplica tal cual del 22-nov.
+- **Archivos:** se escribió en la skill hasta el 28-nov-2026: `SKILL.md` «Qué estilo manda», `references/DIRECCION-DE-ARTE.md`
+  §«Pintarrón», `references/AVATARES.md` §«Avatar de pintarrón». Primer ejemplo y generador:
+  `Carruseles/replica-carruseles/carruseles/2026-11-24-pedidos-ia-negocio/pintarron/`.
+
+## 2026-11-22 · Replicar el estilo creativo de cada referencia, tal cual
+- **Qué pasó:** los 3 carruseles del agente del 22-nov (reseñas falsas, novedades de Claude, Ártico) salieron con la
+  misma plantilla oscura y el avatar Pixar, aunque sus referencias eran muy distintas (crónica rosa a sangre de Valor
+  Diário, «What's new» hueso y serif de @claudeai, noticia negra con foto redondeada de @ingenia.ai). Manuel: «no me
+  gusta que los tres no tengan personalidad. Quiero que identifiques más el estilo creativo de cada uno y que lo
+  repliques tal cual… solo para que tengan nuestro branding, o bueno, mi imagen… y esto guárdalo como aprendizaje».
+- **Regla nueva:** el estilo creativo de la referencia (retícula, tipografía, paleta, tratamiento de foto, número de
+  láminas y ritmo) se replica tal cual con HTML propio por lámina; cambian el texto, las fotos y la firma (nombre, @,
+  perfil y fotos reales de Manuel). Se sigue sin tomar su texto ni sus fotos.
+- **Archivos:** `SKILL.md` §1, `references/REFERENCIAS-ENTRADA.md` §«Réplica de estilo» y tabla, `references/REMIX-VIRAL.md`,
+  y en el agente `agente-carruseles/prompts/versionista.md` (corrección del 22-nov).
+- **Carruseles rehechos:** `Carruseles/2026-11-22-*-estilo-*`.
+- **Agente diario:** ese mismo día se construyó su «modo réplica» (por omisión): HTML por lámina, render con red
+  cerrada que mide desbordes y cortes, y una vuelta de ajuste con la referencia al lado (`agente-carruseles/lib/replica.py`).
+
 ## 12-nov-2026 · Las escenas generadas con IA tampoco enseñan el pantalón
 - **Qué pasó:** al revisar los 24 carruseles programados, «Las 5 etapas para construir un negocio» (sale el 2-dic) traía
   dos escenas realistas generadas con IA con Manuel de cuerpo entero: sentado en el Eames con la laptop en la pierna y en

@@ -1,7 +1,6 @@
 ---
 name: carruseles-virales-ia
-description: Produce carruseles de Instagram útiles y revisados (PNG 1080x1440 listos para subir + caption) a partir de un tema, un link (YouTube, artículo, reel), una captura de referencia o un post viral de otra cuenta que se remezcla con sus fotos reales y crédito. Escribe con voz humana, diseña por código (6 looks y plantillas temáticas), pasa una puerta de calidad medible y aprende de los resultados. Triggers "hazme un carrusel", "carrusel sobre", "carrusel de este link", "convierte esto en carrusel", "haz nuestra versión de este post", "carrusel con estas fotos", "inspírate en este carrusel", "slides para Instagram", "/carrusel". NO usar para reels ni video, ni para auditar una cuenta completa.
-version: 1.2 (2026-11-02)
+description: Produce carruseles de Instagram listos para subir (PNG 4:5, caption y preview) desde un tema, un link, una captura o un post viral ajeno. Con referencia replica su estilo tal cual; sin referencia, estilo pintarrón (monitos en plumón con su avatar). Triggers "hazme un carrusel", "carrusel sobre", "carrusel de este link", "convierte esto en carrusel", "haz nuestra versión de este post", "carrusel con estas fotos", "inspírate en este carrusel", "carrusel estilo pintarrón", "slides para Instagram", "/carrusel". NO usar para el carrusel de un video (→ clase-a-youtube), anuncios pagados (→ sinergeticos-ads-expert), reels o video (→ viral-short-video) ni auditar una cuenta (→ instagram-audit).
 author: Manuel de León
 license: MIT
 ---
@@ -23,6 +22,62 @@ motor en `scripts/`, las plantillas en `templates/` y el conocimiento en `refere
 
 Lee **[CALIDAD-Y-EVIDENCIA.md](references/CALIDAD-Y-EVIDENCIA.md) completa** antes de planificar. Manda sobre reglas editoriales anteriores: máximo tres propuestas textuales por día y una final seleccionada; utilidad, evidencia y guion antes del gasto; activos existentes primero. Si ninguna propuesta cumple, cero finales. No hay garantía de viralidad ni cuota de fotos. Los contratos históricos conservan recibos y schema al reanudar, sin autorizar nuevas variantes pagadas. Los límites efectivos pertenecen al runtime.
 
+## Qué estilo manda y con qué motor (decídelo antes de la fase 0)
+
+El estilo se decide antes que el look, con lo que llegó:
+
+| Lo que llega | Estilo | Receta |
+|---|---|---|
+| Una referencia: captura, link de un carrusel o post viral ajeno | **Réplica tal cual** de su estilo creativo, con el texto, las fotos y la firma del usuario (Manuel, 22-nov-2026) | `references/REFERENCIAS-ENTRADA.md` §«Réplica de estilo»; con las fotos reales del momento y crédito, `references/REMIX-VIRAL.md` |
+| Solo un tema, o una referencia de puras letras (sin foto, personaje ni ilustración que replicar) | **Pintarrón**: monitos dibujados en plumón sobre blanco con el avatar del usuario (Manuel, 24-nov-2026). Es el estilo por omisión, también para el agente diario, salvo que `MI-MARCA.md` fije otro | `references/DIRECCION-DE-ARTE.md` §«Pintarrón» y `references/AVATARES.md` §«Avatar de pintarrón» |
+| El usuario nombra un look de la casa («hazlo oscuro», `guia-rapida`…), continúa una serie que ya lo usa, o se escribe por API | Los 6 looks | Fases 2 a 6 de este archivo (`carrusel.json`) |
+| El carrusel lleva a un video o tutorial de YouTube | No es de esta skill | → `clase-a-youtube` (su reference `CARRUSEL-TEMATICO.md`). Manuel, 1-nov-2026: nunca el esqueleto del motor de esta skill para eso |
+| Carrusel de un anuncio pagado de Meta | No es de esta skill | → `sinergeticos-ads-expert` |
+
+Por qué los 6 looks ya no son la omisión: Manuel rechazó el molde único tres veces («¿por qué hacemos carruseles tan
+feos?», 1-nov-2026; «no me gusta que los tres no tengan personalidad», 22-nov; «mi estilo es que sean monitos
+dibujados, así como si fueran en un pintarrón, pero que tengan el avatar de Manuel», 24-nov, al ver uno de solo texto).
+Un QA de 95 no predice su gusto.
+
+Las fases 0, 1, 7, 8 y 9 (marca, entrada, entrega, medición y aprendizaje) y las reglas de copy del §4 valen para los
+tres estilos. `FORMATOS.md`, `LAYOUTS.md`, `siguiente-look.mjs` y `qa.mjs` son contrato del motor JSON: en réplica y
+pintarrón no se leen ni se corren.
+
+### Los motores de render: cuál para qué (estado al 28-nov-2026)
+
+| Motor | Entrada | Para qué | Estado |
+|---|---|---|---|
+| HTML por lámina (`laminas/NN.html` → `slides/NN.png`) | Un HTML autónomo por lámina | Réplica de estilo y pintarrón | **Principal.** El script que lo pinta vive fuera de esta skill (ver «Dónde corre») y no tiene puerta de calidad automática (§6) |
+| `templates/tematico-fotos/render.mjs` | `fotos.json` | Remix con fotos reales y crédito, capturas, comparativas, tuits (`REMIX-VIRAL.md`) | En uso. Es además el «modo plantilla» de respaldo del agente diario |
+| `scripts/render.mjs` + `scripts/qa.mjs` | `carrusel.json` (6 looks) | Looks de la casa a pedido, series que ya los usan, `escribir.mjs` por API y quien instala la skill sin capa privada | En uso solo a pedido; ya no es la omisión |
+| `templates/tematico-fotos/_v1-3x4/` | `fotos.json` v1 | La plantilla temática 3:4 anterior al 3-nov-2026 | **Ya no se usa.** Se conserva para rehacer piezas viejas |
+| `worker/` (Docker + API) | Pedidos del «Generador de carruseles» | Servidor que escribe y renderiza sin Claude Code | **Detenido desde el 18-oct-2026**; no se reactiva sin orden del usuario. El código sigue válido para quien lo despliegue |
+| `render_replica.mjs` del agente diario | HTML por lámina | El agente autónomo (otro proyecto, `agente-carruseles/`): red cerrada, mide desbordes y cortes | Fuera de esta skill; no se llama desde aquí |
+| `lanzamiento/render.mjs` de `clase-a-youtube` | JSON temático | El carrusel que lanza un video | Fuera de esta skill |
+
+## Dónde corre
+
+- **Réplica y pintarrón (HTML por lámina): dependen de una capa privada que NO viene en este repo.** El render es
+  `Carruseles/_referencias-manuel/_harness/render.mjs`, en la carpeta de trabajo privada `Carruseles/` (hermana del
+  repo de esta skill en el workspace, en la laptop y en el mini), y el avatar sale de
+  `Carruseles/assets/fotos/reales/recortes/`. Uso:
+  `node <Carruseles>/_referencias-manuel/_harness/render.mjs <carpeta-del-carrusel> [ancho=1080] [alto=1350]`: pinta
+  `laminas/NN.html` a `slides/NN.png` a 2x, arma `preview.jpg` y `portada-270.jpg`, y solo avisa «⚠ desborda» por lámina.
+  Corre **solo en macOS** (usa `sips` y el Playwright global de Homebrew en `/opt/homebrew/lib/node_modules/playwright`)
+  y necesita `ffmpeg` y red para Google Fonts. Antes de prometer una réplica o un pintarrón, comprueba con `ls` que
+  esa carpeta existe en la máquina; si no existe (Codex en otra máquina, VPS, quien instaló la skill pública), dilo y
+  usa el motor JSON o pide la capa privada. No copies ese script a este repo: es privado y este repo es público.
+- **Motor JSON y `tematico-fotos`:** cualquier sistema con Node 18+, Chromium de Playwright y `ffmpeg`
+  (`bash scripts/setup.sh`). El motor JSON encuentra Playwright con `npm root -g`; `tematico-fotos` acepta además
+  `PLAYWRIGHT_RUTA` (por ejemplo, el paquete del mini).
+- **Imágenes:** en Claude Code de la laptop, Higgsfield por MCP; en el mini, Codex o un VPS no hay MCP: la CLI
+  `higgsfield` con la cuenta indicada. Subir la referencia, generar y descargar van con la **misma cuenta**: lo de una
+  no existe en la otra. Sin visión propia, `scripts/leer-imagen.mjs` lee capturas por API.
+- **Modelos:** dentro de Claude Code la skill trabaja con el modelo de la sesión. Los scripts que llaman a la API
+  (`escribir.mjs`, `leer-imagen.mjs`, `worker/`) toman su ID de un solo punto, `scripts/lib/anthropic.mjs`, o de
+  `ANTHROPIC_MODEL` / `ANTHROPIC_MODELO_AUXILIAR`.
+- **Sin subagentes** (Codex, API): todo este flujo se hace en serie; ningún paso los exige.
+
 ## 0. Antes de escribir una lámina (en cada corrida)
 
 1. **Lee `MI-MARCA.md`** en la carpeta de trabajo. Si no existe, cópialo de `templates/MI-MARCA.md`
@@ -32,7 +87,7 @@ Lee **[CALIDAD-Y-EVIDENCIA.md](references/CALIDAD-Y-EVIDENCIA.md) completa** ant
 2. **Lee `historico.json`** si existe: qué problemas, recompensas y looks se usaron, qué hooks
    y formatos ganaron, qué flopeó.
 3. **Lee `references/CALIDAD-Y-EVIDENCIA.md` completa** y, antes de diseñar, `references/ESTUDIO-50-VIRALES.md` §2 y §5 (lo que hacen visualmente 50 carruseles de más de 10k likes), `references/ESTUDIO-30K-VIRALES.md` §2, §7 y §9 (50 de más de 30k: formato, temática, animación, fotos, efectos y color) y `DIRECCION-DE-ARTE.md` §«Carrusel con contexto visual». Consulta
-   `references/PSICOLOGIA-VIRALIDAD.md` como contexto de hipótesis y `references/FORMATOS.md` como contrato técnico. Las demás referencias se leen cuando la fase lo indique.
+   `references/PSICOLOGIA-VIRALIDAD.md` como contexto de hipótesis y `references/FORMATOS.md` como contrato técnico (solo con el motor JSON). Las demás referencias se leen cuando la fase lo indique («Mapa de `references/`», al final).
 4. **Decide el alcance** con lo que pidió el usuario y estos valores por omisión:
 
 | Dato | Si no lo dijo | 
@@ -41,14 +96,15 @@ Lee **[CALIDAD-Y-EVIDENCIA.md](references/CALIDAD-Y-EVIDENCIA.md) completa** ant
 | Objetivo | `saves` (guía/lista/recurso) o `shares` (contrarian/noticia). Nunca "likes" |
 | Tipo | El que dicte `FORMATOS.md` según el tema; guía o lista por omisión |
 | Láminas | Las mínimas que entreguen el valor y admita el motor. No rellenar hasta ocho. Una imagen o un formato de tres sólo si su rama/adaptador pasa QA |
-| Look | El que diga `node "<skill>/scripts/siguiente-look.mjs" <carpeta-de-trabajo> --tipo <tipo>` (ver §2) |
+| Look | Solo con el motor JSON (lo pidió por nombre o la serie ya lo usa): el que diga `node "<skill>/scripts/siguiente-look.mjs" <carpeta-de-trabajo> --tipo <tipo>` (ver §2). Sin look pedido y sin referencia no hay look: es pintarrón |
 | Palabra clave | Opcional. Sólo si recurso, destino y entrega están comprobados; si no, guardar o compartir según objetivo |
 | Entregable por DM | Opcional y existente. El valor prometido queda en la pieza; el recurso externo amplía o facilita copiar. Registrar `metadata.entregable_existe` sin inventar disponibilidad |
 | Formato | `4:5` (1080x1350) por omisión en la plantilla temática; `3:4` (1080x1440) rinde igual o mejor en cuentas grandes. Datos del 3-nov-2026 en `DIRECCION-DE-ARTE.md` §7; ninguno es prueba causal. Uniforme en todo el carrusel |
 
 ## 1. La entrada: tema, link o captura → `referencia.md`
 
-- **Tema en texto:** anota en una línea qué le duele a la audiencia con eso y qué se lleva.
+- **Tema en texto:** anota en una línea qué le duele a la audiencia con eso y qué se lleva. Sin referencia, el
+  estilo es pintarrón (tabla «Qué estilo manda»).
 - **Link:** corre `python3 "<skill>/scripts/referencia.py" "<url>" --out <carpeta-del-carrusel>`.
   Trae la transcripción (YouTube), el texto (artículo, PDF) o la transcripción del reel (si hay
   `APIFY_TOKEN`). Un post de Instagram (`/p/`, `/reel/`) trae además caption, dueño, likes,
@@ -58,13 +114,19 @@ Lee **[CALIDAD-Y-EVIDENCIA.md](references/CALIDAD-Y-EVIDENCIA.md) completa** ant
   texto, dilo y pide que lo peguen; no inventes el contenido.
 - **Captura o PNG de un carrusel ajeno:** léelo con visión, lámina por lámina, y llena la ficha
   de `references/REFERENCIAS-ENTRADA.md` (gancho literal, promesa, estructura, mecanismo, qué
-  aplica a tu audiencia). **Se replica el ángulo y la estructura, nunca el texto, las imágenes ni
-  el diseño exacto.**
+  aplica a tu audiencia). **Se replica el ángulo y la estructura, nunca el texto ni las imágenes.**
+  **El estilo creativo de la referencia sí se replica tal cual** (Manuel, 22-nov-2026: «no me gusta que los tres
+  no tengan personalidad… identifica el estilo creativo de cada uno y replícalo tal cual… solo con mi imagen»):
+  retícula, tipografías, paleta, tratamiento de foto, número de láminas y ritmo. Lo propio es el texto, las fotos
+  y la firma (nombre, @, fotos reales de Manuel). Receta en `REFERENCIAS-ENTRADA.md` §«Réplica de estilo».
 - **Carrusel propio anterior:** parte del `carrusel.json` viejo y del resultado en `historico.json`.
 - **Post viral de otra cuenta para hacer tu versión** («haz nuestra versión», «con estas fotos»): receta completa en
   `references/REMIX-VIRAL.md` (bajar con `referencia.py`, por qué funcionó, verificar hechos, ángulo propio, fotos
   reales con crédito y plantilla `templates/tematico-fotos/`). Se toman el momento y sus fotos; el texto y el diseño
   son tuyos.
+- **Antes de usar una cuenta ajena como referencia o remix,** cruza su nombre con la lista de personas y marcas que
+  la marca no muestra ni como ejemplo. Aquí no se guarda esa lista: en la casa del autor es la §6 de la skill
+  `sinergeticos-ads-expert`; si no la tienes, pregúntale a la marca.
 
 Guarda todo en `<carpeta-del-carrusel>/referencia.md` con la sección "Notas para el carrusel"
 llena. De ahí sale el **ángulo**: una frase, en la voz de la marca, que un dueño de negocio de
@@ -157,15 +219,23 @@ Cómo se consigue cada imagen (`references/IMAGENES.md`):
   `scripts/banco-fotos.py` (cosechar → hoja → curar → recortar → anotar → subir) y queda para
   la próxima vez. Si `MI-MARCA.md` trae `banco_url`, el banco vive en la nube: en una máquina
   nueva `banco-fotos.py bajar <banco_url>` lo trae entero, y `imagen.src` acepta esas URL.
+- **Toda foto real se revela antes de entrar a una lámina** (Manuel, 30-oct-2026: «cuando subas fotos, que le metas
+  ese filtro para arreglarle bien los colores»): flujo G de `suite-artcraft` (`revelar-fotos.py`, recetas `evento`,
+  `escenario-azul`, `estudio`), desde el original; se mira la hoja de antes y después, se usa la `-revelada.jpg` y el
+  original se conserva. No aplica a imágenes generadas, capturas ni gráficos.
 - **Marcas y apps con nombre propio** (CapCut, Claude, WhatsApp, Excel): su **logo real**, bajado
   de internet, nunca uno dibujado por la IA. La API de la App Store lo da a 512 px sin clave;
   móntalo con esquinas redondeadas sobre fondo transparente (receta en `IMAGENES.md` §5).
 - **Ningún PNG con fondo sólido**: el fondo del slide es un degradado y la caja del PNG se ve.
   Todo objeto va con transparencia (genera sobre fondo liso y pasa `remove_background`).
-- **Objetos, íconos e ilustraciones**: `nano_banana_pro` (la herramienta puede servirlo como
-  `nano_banana_2`), estilo del look (plano y cálido para guía/recurso; 3D con halo para
-  oscuro-tech; fotográfico para noticia), fondo liso del color del look o transparente.
-- **Escenas de fondo**: `soul_location` para portada-foto sin persona.
+- **Objetos, íconos e ilustraciones**: el modelo de ilustración con referencias de Higgsfield, estilo del look
+  (plano y cálido para guía/recurso; 3D con halo para oscuro-tech; fotográfico para noticia), fondo liso del color
+  del look o transparente.
+- **Escenas de fondo**: el modelo de escenas sin persona de Higgsfield para portada-foto.
+- **Los nombres de modelo de Higgsfield cambian** (`nano_banana_pro` ya se servía como `nano_banana_2` y el 24-nov-2026
+  el vigente era `nano_banana_2_1`): antes de generar, confirma el nombre con `models_explore` (MCP) o la lista de
+  modelos de la CLI, y anota en `imagen.prompt` el que de verdad se usó. Tabla de función → modelo y fecha de cada
+  nombre en `references/IMAGENES.md` §«Modelos de Higgsfield».
 - **Capturas reales** de la herramienta cuando el tema es un tutorial: sin datos personales.
 - **Un solo estilo de Manuel por carrusel, de la portada al cierre**: o todo avatar (3D/Pixar, dibujo, Soul) o todo fotos reales. Manuel, 3-nov-2026, sobre el de Gates contra Musk: «me gustó mucho el estilo de prácticamente todo, nada más que al final pusiste mi foto… hay que mejorar la consistencia». Los personajes de apoyo y las escenas siguen el mismo mundo visual.
 - **Todo el texto va por código; ninguna imagen lleva letras.** Descarga con `curl` desde la URL
@@ -190,6 +260,15 @@ node "<skill>/scripts/qa.mjs" "<carpeta>" --imagen-unica      # pieza de 1 lámi
   un 100/100 significa que la pieza cumple las reglas medibles, no que el copy sea bueno.
 - Si el usuario tiene un predictor de viralidad (por ejemplo el de Higgsfield, que solo acepta
   video), es opcional: conviértelo en micro-video del gancho solo si lo pide.
+
+**Réplica y pintarrón (HTML por lámina) no pasan por `qa.mjs`:** ese script lee `carrusel.json` y aquí no lo hay. Su
+puerta es manual y también bloquea: (1) el render no marca «⚠ desborda» en ninguna lámina; (2) abre con Read
+`preview.jpg`, `portada-270.jpg` y **cada** PNG: sin palabras cortadas, sin texto encima de una cara, sin letras dentro
+de las imágenes, el @ del usuario en todas, el avatar de la cintura para arriba con el borde de abajo pegado al borde
+de la lámina; (3) las reglas de copy del §4 se revisan a mano (cifras con fuente, palabras prohibidas de
+`MI-MARCA.md`, una idea por lámina); (4) en réplica, la versión puesta al lado de la referencia parece del mismo
+autor. Deja constancia de esa revisión en `metadata.json` (`indice_qa: null`, `veredicto_qa: "manual"` y qué se
+corrigió en `notas`).
 
 ## 7. Entrega
 
@@ -219,6 +298,11 @@ responde a esa palabra). Cierra con: qué palabra clave hay que conectar en la
 automatización de DM (ManyChat u otra) y si ya existe, qué entregable prometiste y si ya existe,
 y en qué orden subir las imágenes. En las notas de `caption.txt`, distingue restricciones del canal comprobadas de sugerencias. La música es opcional si el destino la permite; no genera audio ni vídeo por rutina. Verifica el límite vigente del canal antes de entregar una pieza larga. **Nunca publicas**: el usuario sube el post.
 
+**Candado de publicación.** Publicar o programar un carrusel queda fuera de esta skill y solo ocurre con la orden
+explícita del usuario que nombre la pieza y la fecha; aprobar el preview no es esa orden. En la casa de Manuel lo
+hace su comando `ig` (publicaciones programadas), y el agente diario tampoco publica por su cuenta: propone, él elige.
+Antes de programar: palabra clave conectada, entregable existente y la revisión del §6 anotada.
+
 ## 8. Medir y aprender
 
 A las 48 h y a los 7 días: `python3 "<skill>/scripts/medir.py" <carpeta> --permalink <url>` (con
@@ -242,12 +326,14 @@ lote» y el resultado entra a `ANATOMIA-REFERENCIAS.md` y `PROTOCOLOS-FORMATO.md
 
 | Dice | Haces |
 |---|---|
-| «Hazme un carrusel sobre X» / «/carrusel X» | Las 8 fases, sin preguntas, con valores por omisión |
-| «De este link» / «de esta captura» | Fase 1 con `referencia.py` o visión, y luego todo |
-| «Las 3 versiones por API» / un worker sin Claude Code | `scripts/escribir.mjs --formato-plan …` una vez por formato (§3b), con `--banco`, `--logos` y `--json` |
+| «Hazme un carrusel sobre X» / «/carrusel X» | Sin referencia: estilo pintarrón (tabla «Qué estilo manda»), fases 0 a 8, sin preguntas, con valores por omisión |
+| «De este link» / «de esta captura» | Fase 1 con `referencia.py` o visión; si es un carrusel ajeno, réplica de su estilo; luego todo |
+| «Estilo pintarrón» / «con monitos» / «con mi avatar dibujado» | `references/DIRECCION-DE-ARTE.md` §«Pintarrón»: avatares en plumón por pose + HTML por lámina |
+| «Carrusel para el video» / para un anuncio | No es de esta skill: → `clase-a-youtube` (lanzamiento de un video) o → `sinergeticos-ads-expert` (anuncio pagado) |
+| «Las 3 versiones por API» / un worker sin Claude Code | `scripts/escribir.mjs --formato-plan …` una vez por formato (§3), con `--banco`, `--logos` y `--json` |
 | «Dame 3 opciones» / «3 ganchos» | Muestra los 3 ángulos puntuados y espera elección |
 | «Cambia el look» / «hazlo oscuro» | Cambia `look` en el JSON, re-render, re-QA |
-| «Otra portada» | 3 portadas nuevas (título + subtítulo + imagen) y eliges o preguntas |
+| «Otra portada» | Hasta dos portadas por código con el mismo activo (§3), míralas a 270 px y elige o pregunta; imagen nueva solo si ningún activo existente sirve |
 | «Más corto» / «10 láminas» | Reestructura sin perder la guardable ni el CTA |
 | «Versión para <otra marca>» | Nueva ficha `MI-MARCA.md` en otra carpeta; nunca mezcles marcas |
 | «Mide este carrusel» | Fase 8 |
@@ -277,3 +363,25 @@ lote» y el resultado entra a `ANATOMIA-REFERENCIAS.md` y `PROTOCOLOS-FORMATO.md
 ## Alcance
 
 Tema, link o referencia → ficha y guion → arte justificado → PNG, caption, preview y evidencia de QA. No produce reels/vídeo ni sustituye una auditoría completa de cuenta. No promete resultados, ni hace commit/push o publicación por terminar una corrección.
+
+Fronteras: el carrusel que lanza un video → `clase-a-youtube`; el de un anuncio pagado → `sinergeticos-ads-expert`;
+reels → `viral-short-video`; auditoría de cuenta → `instagram-audit`. Si una lámina se va a animar (carrusel animado),
+antes se proponen 3 estilos (→ `estilos-animacion`; Manuel, 11-nov-2026) y la pieza lleva el @ del usuario visible
+todo el video (Manuel, 12-nov-2026).
+
+## Mapa de `references/` (cuándo leer cada una)
+
+| Archivo | Cuándo |
+|---|---|
+| `CALIDAD-Y-EVIDENCIA.md` | Siempre, completa: es la política vigente |
+| `DIRECCION-DE-ARTE.md` | Antes de diseñar: §«Pintarrón» sin referencia; las correcciones con fecha y §«Fotos de estudio» en cualquier estilo; §1 a §5 solo con el motor JSON |
+| `AVATARES.md` | Al generar o elegir la cara dibujada (pintarrón incluido) |
+| `REFERENCIAS-ENTRADA.md` | Cuando hay link, captura o post ajeno: ficha, §«Réplica de estilo» y §«Estudio en lote» |
+| `REMIX-VIRAL.md` | «Haz nuestra versión» de un momento viral con sus fotos reales y crédito |
+| `IMAGENES.md` | Al conseguir o generar cualquier imagen; §«Modelos de Higgsfield» antes de generar |
+| `COPY-VOZ-HUMANA.md` · `HOOKS-ES.md` | Al escribir el guion y la portada |
+| `FORMATOS.md` · `LAYOUTS.md` | Solo con el motor JSON: tipos, campos y límites de `carrusel.json` |
+| `PROTOCOLOS-FORMATO.md` · `ANATOMIA-REFERENCIAS.md` | Consulta por formato cuando el tema encaja en uno ya estudiado; no se leen enteros |
+| `ESTUDIO-50-VIRALES.md` · `ESTUDIO-30K-VIRALES.md` | Evidencia de mercado de las reglas visuales: las secciones que cita la fase 0 |
+| `PSICOLOGIA-VIRALIDAD.md` | Contexto de hipótesis al elegir ángulo; no es regla |
+| `MEDICION.md` | Fase 8 |
